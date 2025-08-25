@@ -44,9 +44,11 @@
 
         <p class="colour"><strong>Colour:</strong> {{ product.product_colour }}</p>
 
-         <div class="border p-2 rounded bg-light mb-2"> 
-            <div>Original<br /><span>£{{ product.rrp }}</span></div>
+        <!--price-->
+         <div class=" p-3 mb-2 d-flex align-items-start justify-content-between price-box"> 
+            <div>Original<br /><span class="text-decoration-line-through">£{{ product.rrp }}</span></div>
             <div>Now<br /><span class="fw-bold text-danger">£{{ product.selling_price }}</span></div> 
+            <div v-if="savingPercent > 0" class="text-danger"> | Save {{ savingPercent }}% |</div>
           </div>
 
 
@@ -119,6 +121,14 @@ export default {
       // Add any other data properties you need
     }
   },
+  computed: {
+    savingPercent() {
+      const rrp = Number(this.product.rrp)
+      const now = Number(this.product.selling_price)
+      if (!rrp || !now || now >= rrp) return 0
+      return Math.round(((rrp - now) / rrp) * 100)
+    }
+  }
   // Any Vue lifecycle hooks and custom JavaScript code can be added here
   
 }
