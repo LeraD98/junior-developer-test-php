@@ -53,7 +53,7 @@
 
 
         
-
+<!--Sizes-->
         <div class="my-3">
                   <label class="text-muted small mb-2">Select Size</label>
           <div class="d-flex flex-wrap gap-2">
@@ -62,11 +62,17 @@
               :key="size"
               type="button"
               class="btn btn-outline-secondary size-button"
+              :class="selectedSize === size ? 'btn-dark active' : 'btn-outline-secondary'"
+              :aria-pressed="selectedSize === size"
+              @click="selectedSize = size"
             >
               {{ size }}
             </button>
           </div>  
-          <button type="button" class="btn btn-dark w-100 rounded-pill">Add To Bag</button>
+          <button type="button" class="btn btn-dark w-100 rounded-pill"
+          :disabled="!selectedSize"
+          @click="addToBag"
+          >Add To Bag</button>
         </div>
 
         <section class="mt-4">
@@ -128,6 +134,12 @@ export default {
       if (!rrp || !now || now >= rrp) return 0
       return Math.round(((rrp - now) / rrp) * 100)
     }
+  }, methods: {
+    addToBag() {
+      if (this.selectedSize) {
+        alert(`You have selected size: ${this.selectedSize}`)
+      }
+    }
   }
   // Any Vue lifecycle hooks and custom JavaScript code can be added here
   
@@ -146,4 +158,5 @@ export default {
   min-width: 60px;
   min-height: 40px;
 }
+
 </style>
