@@ -27,11 +27,14 @@ $all_products = [];
 // Loop through product headers and details to create a combined array
 foreach ($product_header as $header) {
     foreach ($product_detail as $detail) {
-        if ($header['id'] === $detail['id']) {           
+        if ($header['id'] === $detail['id']) {       
+            // disabled products can still be merged in as status check happens after loop, to fix move the $header['status'] !== 'active' check to the top before processing details.
             if ($detail['stock'] <= 0) {
                 continue; // Skip products that are out of stock
             }
-            var_dump(strtotime($detail['updated_at']), strtotime($current_date));
+
+            //check removes almost everything that wasn’t updated today. To fix remove this check, or allow maybe last 30 days?
+            //var_dump(strtotime($detail['updated_at']), strtotime($current_date));
             if (strtotime($detail['updated_at']) < strtotime($current_date)) {
                 continue; // Skip products already updated today
             }
@@ -39,7 +42,8 @@ foreach ($product_header as $header) {
         }
     }
     if ($header['status'] !== 'active') {
-        continue; // Skip inactive products. I would out this on line 28.5 as there is no need to continue here 
+        continue; // Skip inactive products. 
+        // should be at start of loop, as it comes in too late, after merging has already happened 
     }
 }
 

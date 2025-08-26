@@ -61,8 +61,16 @@ uploadOrders($orders);
 
 function getOrdersForUpload($orders) {
     // filter out orders that have already been uploaded, and only return orders with the status 'ready_to_ship' or 'cancelled'
-    return $orders;
+    return $orders; // this returns all orders currently, 
 }
+//replace this function above with 
+// function getOrdersForUpload(array $orders): array {
+//     return array_values(array_filter($orders, function ($order) {
+//         return empty($order['uploaded_at'])
+//             && in_array($order['status'], ['ready_to_ship', 'cancelled'], true);
+//     }));
+// }
+
 
 function uploadOrders($orders) {
     // upload the file to an FTP server
@@ -88,7 +96,7 @@ function uploadOrders($orders) {
             $order['customer_name'],
             $order['amount'],
             $order['shipping_price'],
-            $order['items'],
+            $order['items'], //this is an array replace with is_array($order['items']) ? implode(',', $order['items']) : (string)$order['items'],
             $order['billing_address'],
             $order['billing_address'], //this is listed twice
             $order['status'],

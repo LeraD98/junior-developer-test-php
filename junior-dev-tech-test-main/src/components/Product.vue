@@ -35,7 +35,7 @@
           </h1>
 
           <!--price-->
-          <div class="p-3 mb-3 d-flex align-items-center justify-content-between border price-box">
+          <div class="p-3 mb-3 d-flex align-items-center justify-content-between price-box">
             <div class="d-flex gap-4">
               <div>
                 <div class="text-muted small">Original</div>
@@ -43,7 +43,7 @@
               </div>
               <div>
                 <div class="text-muted small">Now</div>
-                <div class="fw-bold text-danger">£{{ product.selling_price }}</div>
+                <div class="fw text-danger">£{{ product.selling_price }}</div>
               </div>
             </div>
             <span v-if="savingPercent > 0" class="text-danger fw-semibold save-text">
@@ -106,7 +106,7 @@
             <p class="small">{{ product.product_description }}</p>
             <div class="small" v-html="product.product_bulletpoints"></div>
             <p class="small mb-0">
-              <strong>Product Code:</strong>
+              <span class="text-muted">Product Code: </span>
               <span class="text-muted">{{ product.product_sku }}</span>
             </p>
           </section>
@@ -164,7 +164,11 @@ export default {
   padding-left: 8px;
 }
 
-.price-box { gap: 14px; }
+.price-box { 
+  gap: 14px; 
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
 .save-text { white-space: nowrap; }
 
 .alt-swatch img {
@@ -172,8 +176,9 @@ export default {
 }
 
 .size-button {
-  min-width: 60px;
+  min-width: 56px;
   min-height: 40px;
+  border-radius: 0;
 }
 
 .add-to-bag {
