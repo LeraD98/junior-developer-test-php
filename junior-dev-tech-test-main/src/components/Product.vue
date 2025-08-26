@@ -1,117 +1,118 @@
 <template>
   <div id="product">
     <!-- Add your code here -->
-    <p class="text-center">{{ product.product_title }}</p>
-    <!-- discount label-->
-    <div v-if="product.product_offer_label" class="offer-text small">
-      {{ product.product_offer_label }}
-  </div>
+    <p class="text-center d-none">{{ product.product_title }}</p>
 
-  <!-- left side-->
-      <div class="container"> 
-      <div class="row justify-content-center"> 
-        <div class="col-md-12 col-lg-7"> 
-          <div class="row g-3 mb-4"> 
+
+    <!-- left side-->
+    <div class="container-xxl px-3">
+      <div class="row justify-content-center">
+        <div class="col-md-12 col-lg-7 col-xl-8 col-xxl-">
+          <div class="row g-4 mb-4">
             <div
               v-for="(img, i) in product.media_gallery.slice(0, 4)"
               :key="i"
-              class="col-sm-12 col-md-6" 
+              class="col-sm-12 col-md-6"
             >
               <img
                 :src="img.image"
                 :alt="img.alt || product.product_title"
-                class="img-fluid rounded" 
+                class="img-fluid gallery-img shadow-sm"
               />
             </div>
           </div>
         </div>
 
-      <!--right side info-->
-      <aside class="col-md-12 col-lg-4">
-        <h1 class="h5 fw-bold">{{ product.product_title }}</h1>
-        <div class="d-flex gap-2 mb-2">
-             <img
-            v-for="(img, i) in product.media_gallery.slice(0, 3)"
-            :key="'t' + i"
-            :src="img.image"
-            :alt="img.alt || 'thumb'"
-            class="border rounded"
-            width="44"
-            height="44"
-            style="object-fit:cover"
-          />
-        </div>
-
-        <p class="colour"><strong>Colour:</strong> {{ product.product_colour }}</p>
-
-        <!--price-->
-         <div class=" p-3 mb-2 d-flex align-items-start justify-content-between price-box"> 
-            <div>Original<br /><span class="text-decoration-line-through">£{{ product.rrp }}</span></div>
-            <div>Now<br /><span class="fw-bold text-danger">£{{ product.selling_price }}</span></div> 
-            <div v-if="savingPercent > 0" class="text-danger"> | Save {{ savingPercent }}% |</div>
+        <!--right side info-->
+        <aside class="col-md-12 col-lg-5 col-xl-4 col-xxl">
+          <!-- discount label-->
+          <div v-if="product.product_offer_label" class="offer-text small mb-2">
+            {{ product.product_offer_label }}
           </div>
 
+          <h1 class="h6 fw-semibold mb-2">
+            {{ product.product_title }} | {{ product.product_colour }}
+          </h1>
 
-        
-<!--Sizes-->
-        <div class="my-3">
-                  <label class="text-muted small mb-2">Select Size</label>
-          <div class="d-flex flex-wrap gap-2">
-            <button
-              v-for="size in product.product_size_labels"
-              :key="size"
-              type="button"
-              class="btn btn-outline-secondary size-button"
-              :class="selectedSize === size ? 'btn-dark active' : 'btn-outline-secondary'"
-              :aria-pressed="selectedSize === size"
-              @click="selectedSize = size"
-            >
-              {{ size }}
-            </button>
-          </div>  
-          <button type="button" class="btn btn-dark w-100 rounded-pill"
-          :disabled="!selectedSize"
-          @click="addToBag"
-          >Add To Bag</button>
-        </div>
+          <!--price-->
+          <div class="p-3 mb-3 d-flex align-items-center justify-content-between border price-box">
+            <div class="d-flex gap-4">
+              <div>
+                <div class="text-muted small">Original</div>
+                <div class="text-decoration-line-through">£{{ product.rrp }}</div>
+              </div>
+              <div>
+                <div class="text-muted small">Now</div>
+                <div class="fw-bold text-danger">£{{ product.selling_price }}</div>
+              </div>
+            </div>
+            <span v-if="savingPercent > 0" class="text-danger fw-semibold save-text">
+              | Save {{ savingPercent }}%
+            </span>
+          </div>
 
-        <section class="mt-4">
-          <h3 class="h6">Description</h3>
-          <p class="small">{{ product.product_description }}</p>
-          <div class="small" v-html="product.product_bulletpoints"></div>
-          <p class="small">
-              <strong>Product Code:</strong> <span class="text-muted">{{ product.product_sku }}</span> 
-            </p>
-        </section>
-
-         <section
-          class="mt-3"
-          v-if="product.alternative_colours && product.alternative_colours.length"
-        >
-          <p class="small">Other Colours</p>
-          <div class="d-flex gap-2">
-            <a
-              class="border rounded"
-              v-for="(alt, i) in product.alternative_colours"
-              :key="'alt' + i"
-              :href="alt.url"
-              :title="alt.alt_text"
-            >
-               <img
+          <!-- alt colours -->
+          <section
+            class="mb-3"
+            v-if="product.alternative_colours && product.alternative_colours.length"
+          >
+            <div class="d-flex gap-2">
+              <a
+                v-for="(alt, i) in product.alternative_colours"
+                :key="'alt-' + i"
+                :href="alt.url"
+                :title="alt.alt_text"
+                class="alt-swatch border"
+              >
+                <img
                   :src="alt.image"
                   :alt="alt.alt_text"
-                  width="50"
-                  height="50"
-                  class="img-fluid" 
-                  style="object-fit:cover" 
+                  width="48" height="48"
+                  class="img-fluid"
+                  style="object-fit:cover"
                 />
-            </a>
-          </div>
-        </section>
+              </a>
+            </div>
+          </section>
 
-      </aside>
-    </div>
+          <!--Sizes-->
+          <div class="mb-3">
+            <label class="text-muted small mb-2">Select Size</label>
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                v-for="size in product.product_size_labels"
+                :key="size"
+                type="button"
+                class="btn size-button"
+                :class="selectedSize === size ? 'btn-dark active' : 'btn-outline-secondary'"
+                :aria-pressed="selectedSize === size"
+                @click="selectedSize = size"
+              >
+                {{ size }}
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-dark w-100 rounded-pill mt-3 add-to-bag"
+              :disabled="!selectedSize"
+              @click="addToBag"
+            >
+              Add To Bag
+            </button>
+          </div>
+
+          <section>
+            <h3 class="h6">Description</h3>
+            <p class="small">{{ product.product_description }}</p>
+            <div class="small" v-html="product.product_bulletpoints"></div>
+            <p class="small mb-0">
+              <strong>Product Code:</strong>
+              <span class="text-muted">{{ product.product_sku }}</span>
+            </p>
+          </section>
+        </aside>
       </div>
+    </div>
   </div>
 </template>
 
@@ -122,7 +123,7 @@ export default {
   name: 'ProductPage',
   data() {
     return {
-      product: product,
+      product,
       selectedSize: null,
       // Add any other data properties you need
     }
@@ -134,29 +135,54 @@ export default {
       if (!rrp || !now || now >= rrp) return 0
       return Math.round(((rrp - now) / rrp) * 100)
     }
-  }, methods: {
+  },
+  methods: {
     addToBag() {
       if (this.selectedSize) {
         alert(`You have selected size: ${this.selectedSize}`)
       }
     }
   }
-  // Any Vue lifecycle hooks and custom JavaScript code can be added here
-  
 }
 </script>
 
 <style scoped lang="scss">
-// Styling to be added here if needed. SASS is allowed if preferred
+/* Styling to be added here if needed. SASS is allowed if preferred */
 
-.offer-text { 
-  border-left: 4px solid #c33;
-  padding-left: 6px;
+#product .container {
+  max-width: 1240px;
 }
 
-.size-button { 
+#product .container-xxl {
+  max-width: 1400px;     
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+.offer-text {
+  border-left: 4px solid #c33;
+  padding-left: 8px;
+}
+
+.price-box { gap: 14px; }
+.save-text { white-space: nowrap; }
+
+.alt-swatch img {
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+
+.size-button {
   min-width: 60px;
   min-height: 40px;
+}
+
+.add-to-bag {
+  height: 48px;
+  font-weight: 600;
+}
+
+@media (min-width: 1600px) {
+  #product .container-xxl { max-width: 1520px; }
 }
 
 </style>
